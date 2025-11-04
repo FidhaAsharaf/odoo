@@ -1,0 +1,14 @@
+<odoo>
+    <record id="product_product_form_inherit_slider" model="ir.ui.view">
+        <field name="name">product_product.form.inherit.slider</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <field name="default_code" position="after">
+                <field name="quality_level"
+                       widget="RangeSliderField"
+                       options="{'min': 1, 'max': 10}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

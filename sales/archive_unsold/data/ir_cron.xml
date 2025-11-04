@@ -1,0 +1,12 @@
+<odoo>
+
+    <record id="ir_cron_archive_unsold_products" model="ir.cron">
+        <field name="name">Archive unsold products</field>
+        <field name="model_id" ref="quick_task_2.model_product_product"/>
+        <field name="state">code</field>
+        <field name="code">model.archive_unsold()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

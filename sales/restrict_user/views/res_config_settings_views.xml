@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//label[@for='group_discount_per_so_line_0']" position="after">-->
+            <xpath expr="//block[@name='catalog_setting_container']" position="after">
+                <block title="User" id="sale_user">
+                    <setting string="user type" id="contract_notice_period"
+                        title="Number of days prior to the contract end date that a contract expiration warning is triggered.">
+                        <field name="sale_user_type"/>
+                    </setting>
+                    <setting string="Allow limit" id="contract_notice"
+                        title="Number of days prior to the contract end date that a contract expiration warning is triggered.">
+                        <field name="allow_limit"/>
+                        <field name="limit" invisible = "not allow_limit"/><span invisible = "not allow_limit">Rs</span>
+                    </setting>
+                </block>
+<!--                <div class="row mt16 o_settings_container">-->
+<!--                    <div class="col-12 col-lg-6 o_setting_box">-->
+<!--                        <div class="o_setting_left_pane">-->
+<!--                            <field name="sale_user_type"/>-->
+<!--                        </div>-->
+<!--                        <div class="o_setting_right_pane">-->
+<!--                            <label for="enable_delivery"/>-->
+<!--                            <div class="text-muted">-->
+<!--                                Delivery products based on order types-->
+<!--                            </div>-->
+<!--                            <div class="content-group mt16" invisible="enable_delivery == False">-->
+<!--                                <field name="sale_user_type" widget="many2many_tags"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+   <t t-name="systray_icon" owl="1">
+       <div class="d-flex align-items-center">
+           <i class="fa fa-cloud text-white"
+              title="Weather Info"
+              style="cursor: pointer; font-size: 19px; margin-right:5px;"
+              t-on-click="togglePopup"/>
+
+           <t t-if="state.showPopup">
+               <div class="weather-popup shadow-lg rounded p-3 bg-white"
+                    style="position: absolute; top: 50px; right: 10px; width: 300px; z-index: 9999;">
+                   <t t-if="state.weather">
+                       <t t-if="state.weather.error">
+                           <p class="text-danger"><t t-esc="state.weather.error"/></p>
+                       </t>
+                       <t t-else="">
+<!--                           <h4 class="mb-2"><t t-esc="state.weather.location"/></h4>-->
+                           <div class="d-flex justify-content-between align-items-center mb-2">
+                       <h4 class="mb-0"><t t-esc="state.weather.location"/></h4>
+                               <button type="button" class="btn-close" aria-label="Close" t-on-click="togglePopup"></button>
+                   </div>
+                           <!--                           <h3 class="text-primary">Weather: <t t-esc="state.weather.weatherMain"/> (<t t-esc="state.weather.weatherDesc"/>)</h3>-->
+                           <!--                           <h3 class="text-success">Temperature: <t t-esc="state.weather.tempCurrent"/>°C</h3>-->
+                           <div class="d-flex align-items-center gap-2">
+    <h3>
+        <t t-esc="state.weather.tempCurrent"/>°C
+    </h3>
+                               <h3>
+        <t t-esc="state.weather.weatherMain"/>
+    </h3>
+</div>
+                           <p><strong>Humidity:</strong>
+                               <t t-esc="state.weather.humidity"/>%</p>
+                           <p><strong>Wind Speed:</strong>
+                               <t t-esc="state.weather.windSpeed"/>
+                               m/s</p>
+
+
+                           <p><strong>Last Update:</strong>
+                               <br></br>
+                               <t t-esc="state.weather.lastUpdate"/></p>
+                       </t>
+                   </t>
+                   <t t-else="">
+                       <p>Loading...</p>
+                   </t>
+               </div>
+           </t>
+       </div>
+   </t>
+</templates>
+
+

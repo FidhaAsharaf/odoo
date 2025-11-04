@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+<!--    <t t-name="Orderline" t-inherit="point_of_sale.Orderline"-->
+<!--       t-inherit-mode="extension">-->
+<!--    <t t-name="Productcard" t-inherit="point_of_sale.ProductCard"  t-inherit-mode="extension">-->
+<!--        <xpath expr="//div[hasclass('product-img')]" position="before">-->
+<!--            <br/>-->
+<!--&lt;!&ndash;            <t t-if="props.product.rating">&ndash;&gt;-->
+<!--            <t t-foreach="range(0,props.product.rating)" t-as="i" t-key="i">-->
+
+<!--        <span class="ms-2">-->
+<!--&lt;!&ndash;            <t t-esc="props.product.rating"/>&ndash;&gt;-->
+<!--            <i class="fa fa-star" style="color:yellow;"></i>-->
+<!--</span>-->
+<!--</t>-->
+
+<!--        </xpath>-->
+<!--    </t>-->
+<!--    <t t-name="Productcard" t-inherit="point_of_sale.ProductCard"  t-inherit-mode="extension">-->
+<!--    <xpath expr="//div[hasclass('product-img')]" position="before">-->
+<!--        <br/>-->
+<!--&lt;!&ndash;        <t t-foreach="props.stars" t-as="i" t-key="i">&ndash;&gt;-->
+<!--&lt;!&ndash;            <span class="ms-2">&ndash;&gt;-->
+<!--&lt;!&ndash;                <i class="fa fa-star" style="color:yellow;"></i>&ndash;&gt;-->
+<!--&lt;!&ndash;            </span>&ndash;&gt;-->
+<!--&lt;!&ndash;        </t>&ndash;&gt;-->
+<!--        <t t-foreach="stars" t-as="i" t-key="i">-->
+<!--    <span class="ms-2">-->
+<!--        <i class="fa fa-star" style="color:yellow;"></i>-->
+<!--    </span>-->
+<!--</t>-->
+
+<!--    </xpath>-->
+<!--</t>-->
+    <t t-name="Productcard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('product-img')]" position="before">
+        <div class="d-flex align-items-center mt-1">
+            <t t-foreach="stars" t-as="i" t-key="i">
+                <i class="fa fa-star me-1" style="color:yellow;"></i>
+            </t>
+        </div>
+    </xpath>
+</t>
+
+
+</templates>

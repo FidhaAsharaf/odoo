@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="Orderline" t-inherit="point_of_sale.Orderline"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-name')]" position="after">
+            <br/>
+            <t t-log="line"/>
+            <t t-if="line.brand">
+                <span class="me-3"><b class="me-1">Brand:</b>
+                    <t t-esc="line.brand"/> </span>
+            </t>
+            <t t-if="line.rating">
+                <span class="me-3"><b class="me-1">Rating:</b>
+                 <t t-foreach="line.stars" t-as="i" t-key="i">
+                     <i class="fa fa-star" style="color:yellow;"/>
+                </t>    </span>
+            </t>
+            <div class="d-flex align-items-center mt-1">
+    <t t-foreach="line.stars" t-as="i" t-key="i">
+        <i class="fa fa-star me-1" style="color:yellow;"></i>
+    </t>
+</div>
+
+
+        </xpath>
+    </t>
+</templates>

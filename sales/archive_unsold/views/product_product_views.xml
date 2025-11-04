@@ -1,0 +1,12 @@
+<odoo>
+    <record id="product_product_form_view_inherit_custom_button" model="ir.ui.view">
+        <field name="name">product.product.form.inherit.custom.button</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="archive_unsold" type="object" string="Archive" class="oe_highlight"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<odoo>
+
+    <record id="ir_cron_create_po" model="ir.cron">
+        <field name="name">create po</field>
+        <field name="model_id" ref="create_po.model_product_product"/>
+        <field name="state">code</field>
+        <field name="code">model.action_create_po()</field>
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+        <field name="active">True</field>
+    </record>
+</odoo>
